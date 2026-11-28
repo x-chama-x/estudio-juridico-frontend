@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Alert, Input, Select, Space, Table, Tag, Typography, type TableColumnsType } from 'antd'
+import { Alert, Button, Input, message, Select, Space, Table, Tag, Typography, type TableColumnsType } from 'antd'
 import { listarExpedientes } from '../services/expedientesService'
 import type { Estado, Etapa, Expediente, Fuero } from '../types/expediente'
+import ExpedienteFormModal from '../components/ExpedienteFormModal'
 import { nombreCliente } from '../utils/clientes'
 import {
   COLORES_ESTADO,
@@ -28,6 +29,9 @@ function ExpedientesPage() {
   const [etapa, setEtapa] = useState<Etapa | undefined>(undefined)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const esAbogado = usuario?.rol === 'abogado'
+  const [modalAbierto, setModalAbierto] = useState(false)
+  const [recarga, setRecarga] = useState(0)
 
   useEffect(() => {
     let ignorar = false
@@ -50,7 +54,13 @@ function ExpedientesPage() {
     return () => {
       ignorar = true
     }
-  }, [busqueda, estado, fuero, etapa, pagina])
+  }, [busqueda, estado, fuero, etapa, pagina, recarga])
+
+  function alGuardar() {
+    setModalAbierto(false)
+    message.success('Expediente creado')
+    setRecarga((r) => r + 1)
+  }
 
   const columnas: TableColumnsType<Expediente> = [
     {
@@ -152,6 +162,11 @@ function ExpedientesPage() {
           style={{ width: 150 }}
           options={opciones(NOMBRES_ETAPA)}
         />
+        {esAbogado && (
+          <Button type="primary" onClick={() => setModalAbierto(true)}>
+            Nuevo expediente
+          </Button>
+        )}
       </Space>
 
       {error && <Alert type="error" message={error} showIcon style={{ marginBottom: 16 }} />}
@@ -169,6 +184,12 @@ function ExpedientesPage() {
           onChange: setPagina,
           showSizeChanger: false,
         }}
+      />
+      <ExpedienteFormModal
+        abierto={modalAbierto}
+        expediente={null}
+        onCerrar={() => setModalAbierto(false)}
+        onGuardado={alGuardar}
       />
     </>
   )
