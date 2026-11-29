@@ -6,6 +6,7 @@ import ExpedientesPage from './pages/ExpedientesPage'
 import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import RequireAuth from './components/RequireAuth'
+import ExpedienteDetallePage from './pages/ExpedienteDetallePage'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/clientes" element={<ClientesPage />} />
           <Route path="/expedientes" element={<ExpedientesPage />} />
+          <Route path="/expedientes/:id" element={<ExpedienteDetallePage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />
