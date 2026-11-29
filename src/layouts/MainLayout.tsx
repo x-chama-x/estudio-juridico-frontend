@@ -20,6 +20,9 @@ function MainLayout() {
     navigate('/login', { replace: true })
   }
 
+  const seleccionado =
+  items.find((item) => item.key !== '/' && location.pathname.startsWith(item.key))?.key ?? location.pathname
+
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Sider breakpoint="lg" collapsedWidth="0">
@@ -27,7 +30,7 @@ function MainLayout() {
         <Menu
           theme="dark"
           mode="inline"
-          selectedKeys={[location.pathname]}
+          selectedKeys={[seleccionado]}
           items={items}
           onClick={({ key }) => navigate(key)}
         />

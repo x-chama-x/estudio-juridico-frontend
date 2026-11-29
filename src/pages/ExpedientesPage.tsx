@@ -14,6 +14,7 @@ import {
   opciones,
 } from '../utils/expedientes'
 import { useAuth } from '../context/AuthContext'
+import { Link, useNavigate } from 'react-router-dom'
 
 const LIMITE = 10
 
@@ -32,6 +33,7 @@ function ExpedientesPage() {
   const esAbogado = usuario?.rol === 'abogado'
   const [modalAbierto, setModalAbierto] = useState(false)
   const [recarga, setRecarga] = useState(0)
+  const navigate = useNavigate()
 
   useEffect(() => {
     let ignorar = false
@@ -56,10 +58,10 @@ function ExpedientesPage() {
     }
   }, [busqueda, estado, fuero, etapa, pagina, recarga])
 
-  function alGuardar() {
+  function alGuardar(guardado: Expediente) {
     setModalAbierto(false)
     message.success('Expediente creado')
-    setRecarga((r) => r + 1)
+    navigate(`/expedientes/${guardado._id}`)
   }
 
   const columnas: TableColumnsType<Expediente> = [
@@ -68,6 +70,7 @@ function ExpedientesPage() {
       dataIndex: 'caratula',
       key: 'caratula',
       width: 320,
+      render: (valor: string, expediente) => <Link to={`/expedientes/${expediente._id}`}>{valor}</Link>,
     },
     {
       title: 'Cliente',
